@@ -36,6 +36,7 @@ export function createSlackClient(credentials, fetch = globalThis.fetch) {
 
   async function sendBytes(path) {
     const file = await openAsBlob(path);
+    if (file.size === 0) throw new Error(`${path} is empty, and Slack does not accept empty files`);
     const { upload_url, file_id } = await call("files.getUploadURLExternal", {
       filename: basename(path),
       length: String(file.size),

@@ -7,7 +7,7 @@ It is the missing half of [slack-mcp-server](https://github.com/korotovsky/slack
 ## Run
 
 ```sh
-npx -y github:mihaicrisan04/slack-files-mcp#v0.1.0
+npx -y github:mihaicrisan04/slack-files-mcp#v0.1.1
 ```
 
 | Variable | Purpose |
@@ -34,7 +34,7 @@ Symlinks are resolved before the folder check, and `.env` files are never upload
 ```toml
 [servers.slack-files]
 command = "npx"
-args = ["-y", "github:mihaicrisan04/slack-files-mcp#v0.1.0"]
+args = ["-y", "github:mihaicrisan04/slack-files-mcp#v0.1.1"]
 env = { SLACK_MCP_XOXP_TOKEN = "xoxp-..." }
 ```
 

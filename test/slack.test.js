@@ -61,6 +61,17 @@ test("uploads every file, then shares them as one message in the thread", async 
   assert.deepEqual(JSON.parse(share.get("files")), uploaded);
 });
 
+test("an empty file is refused before anything is sent", async () => {
+  const { requests, fetch } = fakeSlack();
+  const slack = createSlackClient({ token: "xoxp-1" }, fetch);
+
+  await assert.rejects(
+    slack.uploadFiles({ channelId: "C123", paths: [await tempFile("empty.txt", "")] }),
+    /empty\.txt is empty/,
+  );
+  assert.equal(requests.length, 0);
+});
+
 test("a Slack error names the method and the reason", async () => {
   const fetch = async () => Response.json({ ok: false, error: "invalid_auth" });
   const slack = createSlackClient({ token: "bad" }, fetch);
